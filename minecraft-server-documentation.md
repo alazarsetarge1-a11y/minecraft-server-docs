@@ -7,7 +7,10 @@
 
 ## 1. Overview
 
-A dedicated **Minecraft Java Edition 26.3** server runs on a fresh **Ubuntu Server 26.04.1 LTS** VM in **VMware Fusion** on macOS. The VM uses **bridged networking**, so it gets its own IP on the local network. Players on that network can join the game, and the Mac host manages the VM over **SSH**. **ufw** allows only the two ports the project needs.
+This was a project where I hosted a Minecraft Server on an Ubuntu gui-stripped VM in VMware Fusion. 
+The VM uses bridged networking so it gets its own IP on the local network. Players can join the game
+from the same network and the Mac host manages the server via SSH. UFW allows only the 2 ports that are needed 
+for the server which are SSH (22) and Minecraft (25565).
 
 | Item | Value |
 |---|---|
