@@ -74,8 +74,9 @@ sed -i 's/eula=false/eula=true/' eula.txt
 sudo ufw allow 22/tcp
 sudo ufw allow 25565/tcp
 sudo ufw enable
-![Firewall rules](images/ufw-status.png)
 ```
+
+![Firewall rules](images/ufw-status.png)
 
 ### Configuration changed in `~/minecraft/server.properties`
 
@@ -101,6 +102,7 @@ Edit with `nano ~/minecraft/server.properties`, then restart the server.
 | **Admin from the Mac** | `ssh alazar@<VM-IP>` |
 | **Players** | Minecraft Java 26.3 → Multiplayer → Add Server → `<VM-IP>:25565` |
 | **Test the port without the game** (from the Mac) | `nc -vz <VM-IP> 25565` |
+
 ![Testing](images/nc-run.png)
 
 The IP comes from DHCP and **changes between networks**, so always check it first.
