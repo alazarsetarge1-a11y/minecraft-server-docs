@@ -15,7 +15,7 @@ for the server which are SSH (22) and Minecraft (25565).
 | Item | Value |
 |---|---|
 | Host / Hypervisor | macOS / VMware Fusion |
-| Guest OS | Ubuntu Server 26.04.1 LTS |
+| Guest OS | Ubuntu Server 26.04 LTS |
 | VM resources | 2 vCPUs, 3.3 GiB RAM, 19 GB disk |
 | Java | OpenJDK 25 (headless) |
 | Minecraft | Java Edition 26.3 (official Mojang `server.jar`) |
@@ -74,6 +74,7 @@ sed -i 's/eula=false/eula=true/' eula.txt
 sudo ufw allow 22/tcp
 sudo ufw allow 25565/tcp
 sudo ufw enable
+![Firewall rules](images/ufw-status.png)
 ```
 
 ### Configuration changed in `~/minecraft/server.properties`
@@ -86,6 +87,7 @@ sudo ufw enable
 | `max-players` | `20` |
 | `white-list` | `true` |
 | `server-port` | `25565` |
+| `online-mode` | `true` |
 
 Edit with `nano ~/minecraft/server.properties`, then restart the server.
 
@@ -99,6 +101,7 @@ Edit with `nano ~/minecraft/server.properties`, then restart the server.
 | **Admin from the Mac** | `ssh alazar@<VM-IP>` |
 | **Players** | Minecraft Java 26.3 → Multiplayer → Add Server → `<VM-IP>:25565` |
 | **Test the port without the game** (from the Mac) | `nc -vz <VM-IP> 25565` |
+![Testing](images/nc-run.png)
 
 The IP comes from DHCP and **changes between networks**, so always check it first.
 
@@ -114,6 +117,8 @@ java -Xmx2G -Xms1G -jar server.jar nogui
 ```
 
 **Startup alias.** A `mcstart` alias in `~/.bashrc` runs both steps with one command:
+
+![Alias Type](images/aliasmcstart.png)
 
 ```bash
 echo "alias mcstart='cd ~/minecraft && java -Xmx2G -Xms1G -jar server.jar nogui'" >> ~/.bashrc
