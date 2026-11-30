@@ -43,7 +43,7 @@ flowchart LR
             end
         end
     end
-    Terminal -- "SSH (admin)" --> UFW
+    Terminal - "SSH (admin)" --> UFW
     Player -- "Game traffic" --> UFW
 ```
 
